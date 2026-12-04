@@ -1,7 +1,7 @@
 const featuredProjects = [
   {
     title: "ShopAssist",
-    date: "09/2025 - 03/2026",
+    date: "Sept 2025 - Mar 2026",
     description:
       "Developed a Docker virtualized autonomous shopping cart in Python, combining ROS2, Nav2, and SLAM for 3D simulation mapping in Gazebo, with rosbridge, FastAPI connecting the robotics stack to a full-stack ReactJS shopper assistance system with an embedded local nomic-embed-text model running via Ollama.",
     images: [
