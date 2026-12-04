@@ -89,9 +89,13 @@
                 <h3>University of Ottawa<br><span style="font-size: 16px; font-weight: 400;">Master of Engineering - Electrical and Computer Engineering (Conc. Applied AI)</span></h3>
                 <span>Sept 2026 - Present</span>
               </div>
-              <p>
-                • <b>Relevant Coursework:</b> Applied Machine Learning, Professional Skills and Responsibility
-              </p>
+              <div class="coursework">
+                <p class="coursework-label"><b>Relevant Coursework:</b></p>
+                <div class="coursework-tags">
+                  <span>Applied Machine Learning</span>
+                  <span>Professional Skills and Responsibility</span>
+                </div>
+              </div>
             </div>
           </article>
 
@@ -106,10 +110,19 @@
                 <h3>Amity University<br><span style="font-size: 16px; font-weight: 400;">Bachelor of Technology - Computer Science and Engineering</span></h3>
                 <span>Sept 2022 - June 2026</span>
               </div>
-              <p>
-                • <b>Relevant Coursework:</b> Artificial Intelligence, Cloud Computing, Data Structures using C, Python Programming,
-Analysis and Design of Algorithms, Database Management Systems, Computer Architecture, Microprocessors
-              </p>
+              <div class="coursework">
+                <p class="coursework-label"><b>Relevant Coursework:</b></p>
+                <div class="coursework-tags">
+                  <span>Artificial Intelligence</span>
+                  <span>Cloud Computing</span>
+                  <span>Data Structures using C</span>
+                  <span>Python Programming</span>
+                  <span>Analysis and Design of Algorithms</span>
+                  <span>Database Management Systems</span>
+                  <span>Computer Architecture</span>
+                  <span>Microprocessors</span>
+                </div>
+              </div>
             </div>
           </article>
         </div>
@@ -130,10 +143,13 @@ Analysis and Design of Algorithms, Database Management Systems, Computer Archite
                 <h3>Addverb<br><span style="font-size: 16px; font-weight: 400;">Robotics Intern</span></h3>
                 <span>Jun 2025 - Aug 2025</span>
               </div>
-              <ul class="resume-bullets">
+              <div class="experience-description">
+                <ul class="resume-bullets" id="addverb-description">
                 <li>Implemented IMU and odometry sensor fusion using a custom EKF node within a ROS navigation stack in C++ using Eigen for drift minimization and Jacobian linearization, reducing drift by around 95%.</li>
                 <li>Developed backend APIs, MongoDB data communication pipelines and a full-stack error monitoring dashboard written in TypeScript and AngularJS for a production Fleet Management System, integrating real-time ROS node telemetry, while diagnosing performance bottlenecks using Clinic.js.</li>
-              </ul>
+                </ul>
+                <button class="view-more" type="button" aria-expanded="false" aria-controls="addverb-description">View more</button>
+              </div>
             </div>
           </article>
 
@@ -146,10 +162,13 @@ Analysis and Design of Algorithms, Database Management Systems, Computer Archite
                 <h3>Wipro<br><span style="font-size: 16px; font-weight: 400;">Project Intern</span></h3>
                 <span>Jun 2025 - Aug 2025</span>
               </div>
-              <ul class="resume-bullets">
-                <li>Developed a LangChain based ReAct agent in Python in a RAG environment with over 5 custom retrieval tools, validating REST endpoints in Postman and achieving 150ms average query response time.</li>
-                <li>Integrated Azure AI Search with text-embedding-ada-002 vector embeddings across a software catalog, improving query relevance by about 45%.</li>
-              </ul>
+              <div class="experience-description">
+                <ul class="resume-bullets" id="wipro-description">
+                  <li>Developed a LangChain based ReAct agent in Python in a RAG environment with over 5 custom retrieval tools, validating REST endpoints in Postman and achieving 150ms average query response time.</li>
+                  <li>Integrated Azure AI Search with text-embedding-ada-002 vector embeddings across a software catalog, improving query relevance by about 45%.</li>
+                </ul>
+                <button class="view-more" type="button" aria-expanded="false" aria-controls="wipro-description">View more</button>
+              </div>
             </div>
           </article>
 
@@ -162,10 +181,13 @@ Analysis and Design of Algorithms, Database Management Systems, Computer Archite
                 <h3>HP, Inc<br><span style="font-size: 16px; font-weight: 400;">Intern</span></h3>
                 <span>Jun 2025 - Aug 2025</span>
               </div>
-              <ul class="resume-bullets">
-                <li>Conducted industry research and evaluated AI technology partners for customer tracking and retail analytics solutions across 700+ HP World stores.</li>
-                <li>Analyzed potential solutions based on performance and scalability for large-scale retail deployment, producing a short list of prospective technology partners.</li>
-              </ul>
+              <div class="experience-description">
+                <ul class="resume-bullets" id="hp-description">
+                  <li>Conducted industry research and evaluated AI technology partners for customer tracking and retail analytics solutions across 700+ HP World stores.</li>
+                  <li>Analyzed potential solutions based on performance and scalability for large-scale retail deployment, producing a short list of prospective technology partners.</li>
+                </ul>
+                <button class="view-more" type="button" aria-expanded="false" aria-controls="hp-description">View more</button>
+              </div>
             </div>
           </article>
         </div>
@@ -176,25 +198,19 @@ Analysis and Design of Algorithms, Database Management Systems, Computer Archite
           <h2>skills</h2>
         </div>
 
-        <div class="skills-grid">
-          <article class="skill-group">
-            <h3>Programming &amp; Data</h3>
-            <div class="skill-tags">
+        <div class="skills-marquee" role="region" aria-label="Skills">
+          <div class="skills-track">
+            <div class="skills-set" role="list">
+              <span role="listitem">Python</span><span role="listitem">C++</span><span role="listitem">MongoDB</span><span role="listitem">SQL</span><span role="listitem">Redis</span>
+              <span role="listitem">LangChain</span><span role="listitem">Ollama</span><span role="listitem">TensorFlow</span><span role="listitem">PyTorch</span><span role="listitem">Scikit-learn</span><span role="listitem">Hugging Face</span>
+              <span role="listitem">FastAPI</span><span role="listitem">Flask</span><span role="listitem">Docker</span><span role="listitem">Postman</span><span role="listitem">Git</span><span role="listitem">NumPy</span><span role="listitem">Pandas</span><span role="listitem">Matplotlib</span><span role="listitem">Seaborn</span>
+            </div>
+            <div class="skills-set" aria-hidden="true">
               <span>Python</span><span>C++</span><span>MongoDB</span><span>SQL</span><span>Redis</span>
-            </div>
-          </article>
-          <article class="skill-group">
-            <h3>AI &amp; ML</h3>
-            <div class="skill-tags">
               <span>LangChain</span><span>Ollama</span><span>TensorFlow</span><span>PyTorch</span><span>Scikit-learn</span><span>Hugging Face</span>
-            </div>
-          </article>
-          <article class="skill-group">
-            <h3>Softwares &amp; Tools</h3>
-            <div class="skill-tags">
               <span>FastAPI</span><span>Flask</span><span>Docker</span><span>Postman</span><span>Git</span><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Seaborn</span>
             </div>
-          </article>
+          </div>
         </div>
       </section>
 

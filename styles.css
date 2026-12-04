@@ -230,8 +230,7 @@ h2 {
   align-items: baseline;
 }
 
-.timeline-heading span,
-.project-meta {
+.timeline-heading span {
   font-size: 0.92rem;
   color: var(--muted);
 }
@@ -256,31 +255,24 @@ h3 {
   margin-top: 6px;
 }
 
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
+.coursework {
+  margin-top: 10px;
 }
 
-.skill-group {
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: transparent;
+.coursework-label {
+  margin: 0 0 8px;
 }
 
-.skill-group h3 {
-  margin-bottom: 12px;
-}
-
-.skill-tags {
+.coursework-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.skill-tags span {
+.coursework-tags span,
+.skills-set span {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   padding: 6px 10px;
   border: 1px solid var(--line);
@@ -288,6 +280,35 @@ h3 {
   background: transparent;
   color: var(--text);
   font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+.skills-marquee {
+  overflow: hidden;
+}
+
+.skills-track {
+  display: flex;
+  width: max-content;
+  animation: skills-marquee 38s linear infinite;
+}
+
+.skills-set {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  padding-right: 8px;
+}
+
+.skills-marquee:hover .skills-track {
+  animation-play-state: paused;
+}
+
+@keyframes skills-marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .project-grid {
@@ -302,32 +323,33 @@ h3 {
   padding: 20px;
 }
 
-.project-badge {
-  display: inline-flex;
-  margin-bottom: 14px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  color: dimgray;
-  font-size: 0.76rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
 .project-title {
   font-size: 1.3rem;
 }
 
-.project-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
+.project-carousel {
+  position: relative;
   margin-top: 18px;
 }
 
+.project-gallery {
+  display: flex;
+  min-width: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.project-gallery::-webkit-scrollbar {
+  display: none;
+}
+
 .project-image {
+  flex: 0 0 100%;
   min-width: 0;
   margin: 0;
+  scroll-snap-align: start;
 }
 
 .project-image img {
@@ -340,17 +362,69 @@ h3 {
   background: #17171b;
 }
 
-.project-image figcaption {
-  margin-top: 7px;
-  color: var(--muted);
-  font-size: 0.82rem;
+.carousel-control {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: floralwhite;
+  color: var(--text);
+  cursor: pointer;
+  transform: translateY(-50%);
 }
 
-.project-meta {
+.carousel-control svg {
+  width: 18px;
+  height: 18px;
+}
+
+.carousel-previous {
+  left: 12px;
+}
+
+.carousel-next {
+  right: 12px;
+}
+
+.carousel-dots {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 14px;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.carousel-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--line);
+  cursor: pointer;
+}
+
+.carousel-dot[aria-pressed="true"] {
+  background: var(--accent);
+}
+
+.view-more {
+  display: none;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
 .project-links {
@@ -408,6 +482,40 @@ h3 {
   .timeline-mark {
     width: 48px;
     height: 48px;
+  }
+
+  .experience-description:not(.is-expanded) .resume-bullets li:not(:first-child) {
+    display: none;
+  }
+
+  .experience-description:not(.is-expanded) .resume-bullets li:first-child {
+    max-height: 5.1em;
+    overflow: hidden;
+  }
+
+  .view-more {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-track {
+    width: 100%;
+    animation: none;
+  }
+
+  .skills-set:first-child {
+    width: 100%;
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+
+  .skills-set[aria-hidden="true"] {
+    display: none;
+  }
+
+  .project-gallery {
+    scroll-behavior: auto;
   }
 }
 
