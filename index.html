@@ -32,7 +32,6 @@
         <a href="#home">home</a>
         <a href="#education">education</a>
         <a href="#experience">experience</a>
-        <a href="#skills">skills</a>
         <a href="#projects">projects</a>
         <a href="#publications">publications</a>
         <a href="#contact">contact</a>
@@ -47,6 +46,20 @@
             M.Eng ECE-AI student at the University of Ottawa with hands-on experience in Agentic AI,
             Machine Learning and Mobile Robotics.
           </p>
+          <div class="skills-marquee" role="region" aria-label="Skills" tabindex="0">
+            <div class="skills-track">
+              <div class="skills-set" role="list">
+                <span role="listitem">Python</span><span role="listitem">C++</span><span role="listitem">MongoDB</span><span role="listitem">SQL</span><span role="listitem">Redis</span>
+                <span role="listitem">LangChain</span><span role="listitem">Ollama</span><span role="listitem">TensorFlow</span><span role="listitem">PyTorch</span><span role="listitem">Scikit-learn</span><span role="listitem">Hugging Face</span>
+                <span role="listitem">FastAPI</span><span role="listitem">Flask</span><span role="listitem">Docker</span><span role="listitem">Postman</span><span role="listitem">Git</span><span role="listitem">NumPy</span><span role="listitem">Pandas</span><span role="listitem">Matplotlib</span><span role="listitem">Seaborn</span>
+              </div>
+              <div class="skills-set" aria-hidden="true">
+                <span>Python</span><span>C++</span><span>MongoDB</span><span>SQL</span><span>Redis</span>
+                <span>LangChain</span><span>Ollama</span><span>TensorFlow</span><span>PyTorch</span><span>Scikit-learn</span><span>Hugging Face</span>
+                <span>FastAPI</span><span>Flask</span><span>Docker</span><span>Postman</span><span>Git</span><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Seaborn</span>
+              </div>
+            </div>
+          </div>
           <div class="quick-links">
             <a href="assets/resume.pdf" target="_blank" rel="noreferrer" class="resume-btn">
               <i data-lucide="file-text"></i> Resume
@@ -91,7 +104,7 @@
               </div>
               <div class="coursework">
                 <p class="coursework-label"><b>Relevant Coursework:</b></p>
-                <div class="coursework-tags">
+                <div class="coursework-tags" role="region" aria-label="University of Ottawa relevant coursework" tabindex="0">
                   <span>Applied Machine Learning</span>
                   <span>Professional Skills and Responsibility</span>
                 </div>
@@ -112,7 +125,7 @@
               </div>
               <div class="coursework">
                 <p class="coursework-label"><b>Relevant Coursework:</b></p>
-                <div class="coursework-tags">
+                <div class="coursework-tags" role="region" aria-label="Amity University relevant coursework" tabindex="0">
                   <span>Artificial Intelligence</span>
                   <span>Cloud Computing</span>
                   <span>Data Structures using C</span>
@@ -193,33 +206,12 @@
         </div>
       </section>
 
-      <section class="section" id="skills">
-        <div class="section-head">
-          <h2>skills</h2>
-        </div>
-
-        <div class="skills-marquee" role="region" aria-label="Skills">
-          <div class="skills-track">
-            <div class="skills-set" role="list">
-              <span role="listitem">Python</span><span role="listitem">C++</span><span role="listitem">MongoDB</span><span role="listitem">SQL</span><span role="listitem">Redis</span>
-              <span role="listitem">LangChain</span><span role="listitem">Ollama</span><span role="listitem">TensorFlow</span><span role="listitem">PyTorch</span><span role="listitem">Scikit-learn</span><span role="listitem">Hugging Face</span>
-              <span role="listitem">FastAPI</span><span role="listitem">Flask</span><span role="listitem">Docker</span><span role="listitem">Postman</span><span role="listitem">Git</span><span role="listitem">NumPy</span><span role="listitem">Pandas</span><span role="listitem">Matplotlib</span><span role="listitem">Seaborn</span>
-            </div>
-            <div class="skills-set" aria-hidden="true">
-              <span>Python</span><span>C++</span><span>MongoDB</span><span>SQL</span><span>Redis</span>
-              <span>LangChain</span><span>Ollama</span><span>TensorFlow</span><span>PyTorch</span><span>Scikit-learn</span><span>Hugging Face</span>
-              <span>FastAPI</span><span>Flask</span><span>Docker</span><span>Postman</span><span>Git</span><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Seaborn</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="section" id="projects">
         <div class="section-head">
           <h2>projects</h2>
         </div>
 
-        <div class="project-grid" id="project-grid"></div>
+        <div class="timeline" id="project-grid"></div>
       </section>
 
       <section class="section" id="publications">

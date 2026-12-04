@@ -1,6 +1,7 @@
 const featuredProjects = [
   {
     title: "ShopAssist",
+    date: "09/2025 - 03/2026",
     description:
       "Developed a Docker virtualized autonomous shopping cart in Python, combining ROS2, Nav2, and SLAM for 3D simulation mapping in Gazebo, with rosbridge, FastAPI connecting the robotics stack to a full-stack ReactJS shopper assistance system with an embedded local nomic-embed-text model running via Ollama.",
     images: [
@@ -30,8 +31,8 @@ const projectGrid = document.getElementById("project-grid");
 const year = document.getElementById("year");
 
 featuredProjects.forEach((project) => {
-  const card = document.createElement("article");
-  card.className = "project-card";
+  const projectItem = document.createElement("article");
+  projectItem.className = "timeline-item";
 
   const imagesMarkup = project.images
     .map(
@@ -55,28 +56,32 @@ featuredProjects.forEach((project) => {
     )
     .join("");
 
-  card.innerHTML = `
-    <h3 class="project-title">${project.title}</h3>
-    <p>${project.description}</p>
-    <div class="project-carousel">
-      <button class="carousel-control carousel-previous" type="button" data-direction="-1" aria-label="Previous screenshot">
-        <i data-lucide="chevron-left" aria-hidden="true"></i>
-      </button>
-      <div class="project-gallery" role="region" aria-label="${project.title} screenshots" tabindex="0">
-        ${imagesMarkup}
+  projectItem.innerHTML = `
+    <div class="timeline-content">
+      <div class="timeline-heading">
+        <h3>${project.title}<br><span class="project-description">${project.description}</span></h3>
+        <span>${project.date}</span>
       </div>
-      <button class="carousel-control carousel-next" type="button" data-direction="1" aria-label="Next screenshot">
-        <i data-lucide="chevron-right" aria-hidden="true"></i>
-      </button>
+      <div class="project-carousel">
+        <button class="carousel-control carousel-previous" type="button" data-direction="-1" aria-label="Previous screenshot">
+          <i data-lucide="chevron-left" aria-hidden="true"></i>
+        </button>
+        <div class="project-gallery" role="region" aria-label="${project.title} screenshots" tabindex="0">
+          ${imagesMarkup}
+        </div>
+        <button class="carousel-control carousel-next" type="button" data-direction="1" aria-label="Next screenshot">
+          <i data-lucide="chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="carousel-dots" role="group" aria-label="Choose a screenshot">${dotsMarkup}</div>
+      <div class="project-links">${linksMarkup}</div>
     </div>
-    <div class="carousel-dots" role="group" aria-label="Choose a screenshot">${dotsMarkup}</div>
-    <div class="project-links">${linksMarkup}</div>
   `;
 
-  projectGrid.appendChild(card);
+  projectGrid.appendChild(projectItem);
 
-  const gallery = card.querySelector(".project-gallery");
-  const dots = Array.from(card.querySelectorAll(".carousel-dot"));
+  const gallery = projectItem.querySelector(".project-gallery");
+  const dots = Array.from(projectItem.querySelectorAll(".carousel-dot"));
   let scrollFrame;
 
   const updateActiveDot = () => {
@@ -91,7 +96,7 @@ featuredProjects.forEach((project) => {
     scrollFrame = window.requestAnimationFrame(updateActiveDot);
   });
 
-  card.querySelectorAll(".carousel-control").forEach((button) => {
+  projectItem.querySelectorAll(".carousel-control").forEach((button) => {
     button.addEventListener("click", () => {
       const currentIndex = Math.round(gallery.scrollLeft / gallery.clientWidth);
       const direction = Number(button.dataset.direction);
@@ -122,6 +127,87 @@ document.querySelectorAll(".view-more").forEach((button) => {
     button.textContent = expanded ? "View less" : "View more";
   });
 });
+
+const skillsMarquee = document.querySelector(".skills-marquee");
+if (skillsMarquee) {
+  const firstSkillsSet = skillsMarquee.querySelector(".skills-set");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let hovered = false;
+  let focused = false;
+  let pressed = false;
+  let touching = false;
+  let frame = 0;
+  let lastTimestamp = 0;
+
+  const animateSkills = (timestamp) => {
+    frame = 0;
+    if (hovered || focused || pressed || touching || reducedMotion.matches) return;
+
+    if (lastTimestamp) {
+      const elapsed = Math.min(timestamp - lastTimestamp, 50);
+      const loopWidth = firstSkillsSet.getBoundingClientRect().width;
+      if (loopWidth > 0) {
+        skillsMarquee.scrollLeft += elapsed * 0.04;
+        if (skillsMarquee.scrollLeft >= loopWidth) {
+          skillsMarquee.scrollLeft %= loopWidth;
+        }
+      }
+    }
+
+    lastTimestamp = timestamp;
+    frame = window.requestAnimationFrame(animateSkills);
+  };
+
+  const syncSkillsMotion = () => {
+    if (hovered || focused || pressed || touching || reducedMotion.matches) {
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+      lastTimestamp = 0;
+    } else if (!frame) {
+      lastTimestamp = 0;
+      frame = window.requestAnimationFrame(animateSkills);
+    }
+  };
+
+  const updateTouchState = (event) => {
+    touching = event.touches.length > 0;
+    syncSkillsMotion();
+  };
+
+  skillsMarquee.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") hovered = true;
+    syncSkillsMotion();
+  });
+  skillsMarquee.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") hovered = false;
+    syncSkillsMotion();
+  });
+  skillsMarquee.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch") pressed = true;
+    syncSkillsMotion();
+  });
+  window.addEventListener("pointerup", (event) => {
+    if (event.pointerType !== "touch") pressed = false;
+    syncSkillsMotion();
+  });
+  window.addEventListener("pointercancel", (event) => {
+    if (event.pointerType !== "touch") pressed = false;
+    syncSkillsMotion();
+  });
+  skillsMarquee.addEventListener("touchstart", updateTouchState, { passive: true });
+  skillsMarquee.addEventListener("touchend", updateTouchState, { passive: true });
+  skillsMarquee.addEventListener("touchcancel", updateTouchState, { passive: true });
+  skillsMarquee.addEventListener("focus", () => {
+    focused = true;
+    syncSkillsMotion();
+  });
+  skillsMarquee.addEventListener("blur", () => {
+    focused = false;
+    syncSkillsMotion();
+  });
+  reducedMotion.addEventListener("change", syncSkillsMotion);
+  syncSkillsMotion();
+}
 
 year.textContent = new Date().getFullYear().toString();
 

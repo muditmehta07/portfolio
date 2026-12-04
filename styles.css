@@ -68,6 +68,10 @@ a {
   align-items: center;
 }
 
+.hero-copy {
+  min-width: 0;
+}
+
 .kicker,
 h1,
 h2,
@@ -103,7 +107,6 @@ h1 {
 .subtext,
 .section-head p,
 .timeline-content p,
-.project-card p,
 .footer,
 .contact-row a {
   color: black;
@@ -114,6 +117,10 @@ h1 {
   margin: 18px 0 0;
   font-size: 1.04rem;
   line-height: 1.8;
+}
+
+.hero .skills-marquee {
+  margin-top: 16px;
 }
 
 .subtext {
@@ -215,6 +222,7 @@ h2 {
   border-radius: 50%;
 }
 
+#projects .timeline-item,
 #publications .timeline-item {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -235,12 +243,20 @@ h2 {
   color: var(--muted);
 }
 
+.timeline-heading h3 .project-description {
+  display: block;
+  margin-top: 4px;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.6;
+}
+
 h3 {
   font-size: 1.16rem;
 }
 
-.timeline-content p,
-.project-card p {
+.timeline-content p {
   margin: 10px 0 0;
   line-height: 1.75;
 }
@@ -265,8 +281,17 @@ h3 {
 
 .coursework-tags {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.coursework-tags::-webkit-scrollbar,
+.skills-marquee::-webkit-scrollbar {
+  display: none;
 }
 
 .coursework-tags span,
@@ -284,13 +309,15 @@ h3 {
 }
 
 .skills-marquee {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
 }
 
 .skills-track {
   display: flex;
   width: max-content;
-  animation: skills-marquee 38s linear infinite;
 }
 
 .skills-set {
@@ -299,32 +326,6 @@ h3 {
   align-items: center;
   gap: 8px;
   padding-right: 8px;
-}
-
-.skills-marquee:hover .skills-track {
-  animation-play-state: paused;
-}
-
-@keyframes skills-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 18px;
-}
-
-.project-card {
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 20px;
-}
-
-.project-title {
-  font-size: 1.3rem;
 }
 
 .project-carousel {
@@ -450,9 +451,8 @@ h3 {
 
 @media (max-width: 780px) {
 
-  .hero,
-  .project-grid {
-    grid-template-columns: 1fr;
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .nav {
@@ -474,6 +474,14 @@ h3 {
 }
 
 @media (max-width: 600px) {
+  .topbar {
+    display: none;
+  }
+
+  .carousel-control {
+    display: none;
+  }
+
   .timeline-item {
     grid-template-columns: 48px minmax(0, 1fr);
     gap: 12px;
@@ -500,14 +508,12 @@ h3 {
 
 @media (prefers-reduced-motion: reduce) {
   .skills-track {
-    width: 100%;
-    animation: none;
+    width: max-content;
   }
 
   .skills-set:first-child {
-    width: 100%;
-    flex-wrap: wrap;
-    padding-right: 0;
+    width: max-content;
+    flex-wrap: nowrap;
   }
 
   .skills-set[aria-hidden="true"] {
